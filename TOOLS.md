@@ -2,7 +2,7 @@
 
 <!-- Generated from the Helios MCP server by `npm run generate:client-kit`. Do not edit by hand. -->
 
-Server version: `2.0.0`
+Server version: `2.0.1`
 
 This catalog lists what the Helios MCP server offers to AI assistants.
 Assistants read the same descriptions, parameter schemas and output
@@ -432,7 +432,7 @@ Create a contact in the authenticated user's company. Phone accepts Brazilian (+
 |---|---|---|---|
 | `name` | string | yes | Contact full name (min 2 chars). |
 | `email` | string (email) \| null | no | Contact email address. Empty strings are treated as null. Stored lowercased. |
-| `phone` | string | yes | Contact phone number. Accepts Brazilian or Portuguese formats; stored as digits-only with country code. |
+| `phone` | string | yes | Contact phone number: a Brazilian number as +55, the area code (DDD) and the number, or as just the DDD and the number; a Portuguese number as +351 and its 9 digits. Stored as digits-only with country code. |
 | `consumerUnits` | array of object | no | Optional consumer-unit associations created in the same transaction as the contact. Duplicated uuids are rejected. Default: `[]`. |
 | `consumerUnits[].uuid` | string (uuid) | yes | Consumer unit uuid. Must belong to the caller's company. |
 | `consumerUnits[].isPrimary` | boolean | no | Mark this contact as the primary contact for the consumer unit. At most one primary contact is allowed per unit. Default: `false`. |
@@ -460,7 +460,7 @@ Update an existing contact. Pass the contact uuid plus at least one of: `patch` 
 | `patch` | object | no | Partial contact fields to update. Pass `null` on email to clear it; omitted keys are left unchanged. Must contain at least one field. |
 | `patch.name` | string | no | Contact full name (min 2 chars). |
 | `patch.email` | string (email) \| null | no | Contact email address. Empty strings are treated as null. Stored lowercased. |
-| `patch.phone` | string | no | Contact phone number. Accepts Brazilian or Portuguese formats; stored as digits-only with country code. |
+| `patch.phone` | string | no | Contact phone number: a Brazilian number as +55, the area code (DDD) and the number, or as just the DDD and the number; a Portuguese number as +351 and its 9 digits. Stored as digits-only with country code. |
 | `consumerUnitsToAdd` | array of object | no | Consumer-unit links to add or upsert. Existing links are updated when `isPrimary` changes. Default: `[]`. |
 | `consumerUnitsToAdd[].uuid` | string (uuid) | yes | Consumer unit uuid. Must belong to the caller's company. |
 | `consumerUnitsToAdd[].isPrimary` | boolean | no | Mark this contact as the primary contact for the consumer unit. At most one primary contact is allowed per unit. Default: `false`. |

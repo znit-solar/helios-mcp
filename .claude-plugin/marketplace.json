@@ -11,7 +11,7 @@
 			"description": "Connect Claude to Helios: lookups and data analysis for administrators (clients, invoices, boletos, energy bills, GD reports, generation units), client, CEMIG installation, consumer unit and contact registration, and boleto cancellation, with guided workflows.",
 			"category": "productivity",
 			"metadata": {
-				"sourceCommit": "b12fd0e1ea548b73d141b5c55ba08209f97f1818"
+				"sourceCommit": "988207ad06b88c8eea3160d3b6d53b87610a5cfd"
 			}
 		}
 	]
