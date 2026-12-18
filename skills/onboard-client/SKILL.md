@@ -37,8 +37,9 @@ order of the work.
    - client: name and CPF/CNPJ, address;
    - installation: the CEMIG installation number and/or the UC number;
    - UC billing settings: holder name and document, due day, discount,
-     notification channel and the other required fields of
-     `create_consumer_unit`;
+     administration fee ("taxa de administração"), notification channel and
+     the other required fields of `create_consumer_unit`. Ask for the
+     administration fee rather than assuming one: it can differ between UCs;
    - contacts: name, phone, optional e-mail, and which one is the primary
      contact.
 
@@ -66,7 +67,7 @@ order of the work.
    be reused and what will be created, with its values, and wait for a
    clear "sim". For example:
 
-   > Vou cadastrar a **UC** 3.012.345.678-90 (instalação 3000945591) da cliente **Maria Exemplo** (CPF 123.456.789-09, já cadastrada), com vencimento todo dia 10, e vincular a ela o **contato** já cadastrado de telefone +55 (31) 99876-5432, como principal. Confirma?
+   > Vou cadastrar a **UC** 3.012.345.678-90 (instalação 3000945591) da cliente **Maria Exemplo** (CPF 123.456.789-09, já cadastrada), com vencimento todo dia 10 e taxa de administração de 12,5%, e vincular a ela o **contato** já cadastrado de telefone +55 (31) 99876-5432, como principal. Confirma?
 4. **Create the client, installation and UC.** Prefer a single
    `create_consumer_unit` call: it can reference the client and
    installation you found and create the missing ones in the same

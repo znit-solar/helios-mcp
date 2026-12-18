@@ -1,6 +1,6 @@
 {
 	"name": "helios",
-	"version": "2.0.1+988207a",
+	"version": "3.0.0+0d09467",
 	"description": "Connect Claude to Helios: lookups and data analysis for administrators (clients, invoices, boletos, energy bills, GD reports, generation units), client, CEMIG installation, consumer unit and contact registration, and boleto cancellation, with guided workflows.",
 	"author": {
 		"name": "Znit Solar"

@@ -2,7 +2,7 @@
 
 <!-- Generated from the Helios MCP server by `npm run generate:client-kit`. Do not edit by hand. -->
 
-Server version: `2.0.1`
+Server version: `3.0.0`
 
 This catalog lists what the Helios MCP server offers to AI assistants.
 Assistants read the same descriptions, parameter schemas and output
@@ -306,6 +306,7 @@ Create a consumer unit (UC): what users mean by "cadastrar instalação", "nova 
 | `consumerUnit.discountPercentage` | number | yes | Recurring discount percentage applied to billing (0-100, up to 2 decimals). At 100 the monthly invoice run generates no invoice for the unit. |
 | `consumerUnit.promptPaymentDiscount` | boolean | yes | Enables an extra discount when the customer pays before the due date. Users call it "desconto de adimplência"; the invoice PDF shows it as "Desconto Adicional". |
 | `consumerUnit.promptPaymentDiscountPercentage` | number \| null | no | Prompt-payment discount percentage. Required (non-null) when promptPaymentDiscount is true. |
+| `consumerUnit.administrationFeePercentage` | number | yes | Administration fee ("taxa de administração") in percent (0-100, up to 2 decimals): the share of this unit's paid energy amount the company keeps before passing the rest to the plants (UGs) that credit it, as the monthly plant report shows ("Taxa Adm", "Liquido Usina"). It does not change the client's invoice. Each invoice keeps the fee the unit had when it was issued, so a change applies only to invoices issued afterwards. Required when creating a unit: ask the user for it rather than guessing. |
 | `consumerUnit.includeCemigBilling` | boolean | yes | Whether the CEMIG bill is included in the consolidated invoice. |
 | `consumerUnit.hasOwnGeneration` | boolean | yes | True if the consumer unit has its own generation. |
 | `consumerUnit.notificationChannel` | `"email"`, `"whatsapp"`, `"email_and_whatsapp"` | yes | Channel for this consumer unit's invoice notifications (the invoice with its boleto, due-date reminders, overdue notices): email, WhatsApp or both. They go to every contact linked to the consumer unit (its contactLinks, primary or not), by each contact's email or phone; the holder receives them only if linked as a contact. |
@@ -328,6 +329,7 @@ Returns `structuredContent.result` (object). Its fields:
 | `discountPercentage` | number |  |
 | `promptPaymentDiscount` | boolean |  |
 | `promptPaymentDiscountPercentage` | number \| null |  |
+| `administrationFeePercentage` | number |  |
 | `includeCemigBilling` | boolean |  |
 | `hasOwnGeneration` | boolean |  |
 | `notificationChannel` | `"email"`, `"whatsapp"`, `"email_and_whatsapp"` |  |
@@ -372,6 +374,7 @@ Update a consumer unit (UC), which users also call the "instalação", by `uuid`
 | `patch.discountPercentage` | number | no | Recurring discount percentage applied to billing (0-100, up to 2 decimals). At 100 the monthly invoice run generates no invoice for the unit. |
 | `patch.promptPaymentDiscount` | boolean | no | Enables an extra discount when the customer pays before the due date. Users call it "desconto de adimplência"; the invoice PDF shows it as "Desconto Adicional". |
 | `patch.promptPaymentDiscountPercentage` | number \| null | no | Prompt-payment discount percentage. Required (non-null) when promptPaymentDiscount is true. |
+| `patch.administrationFeePercentage` | number | no | Administration fee ("taxa de administração") in percent (0-100, up to 2 decimals): the share of this unit's paid energy amount the company keeps before passing the rest to the plants (UGs) that credit it, as the monthly plant report shows ("Taxa Adm", "Liquido Usina"). It does not change the client's invoice. Each invoice keeps the fee the unit had when it was issued, so a change applies only to invoices issued afterwards. Required when creating a unit: ask the user for it rather than guessing. |
 | `patch.includeCemigBilling` | boolean | no | Whether the CEMIG bill is included in the consolidated invoice. |
 | `patch.hasOwnGeneration` | boolean | no | True if the consumer unit has its own generation. |
 | `patch.notificationChannel` | `"email"`, `"whatsapp"`, `"email_and_whatsapp"` | no | Channel for this consumer unit's invoice notifications (the invoice with its boleto, due-date reminders, overdue notices): email, WhatsApp or both. They go to every contact linked to the consumer unit (its contactLinks, primary or not), by each contact's email or phone; the holder receives them only if linked as a contact. |
@@ -396,6 +399,7 @@ Returns `structuredContent.result` (object). Its fields:
 | `discountPercentage` | number |  |
 | `promptPaymentDiscount` | boolean |  |
 | `promptPaymentDiscountPercentage` | number \| null |  |
+| `administrationFeePercentage` | number |  |
 | `includeCemigBilling` | boolean |  |
 | `hasOwnGeneration` | boolean |  |
 | `notificationChannel` | `"email"`, `"whatsapp"`, `"email_and_whatsapp"` |  |
